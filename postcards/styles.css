@@ -1,0 +1,731 @@
+/* ===========================
+   Global Styles & Reset
+   =========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #4A90E2;
+    --secondary-color: #6C757D;
+    --success-color: #28A745;
+    --danger-color: #DC3545;
+    --light-bg: #F8F9FA;
+    --dark-text: #212529;
+    --border-color: #DEE2E6;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+    /* Postcard dimensions: 4x6 inches
+       For screen: 600px x 400px (landscape) = 6:4 ratio = 1.5:1
+       For print: 1800px x 1200px at 300 DPI */
+    --postcard-width-landscape: 600px;
+    --postcard-height-landscape: 400px;
+    --postcard-width-portrait: 400px;
+    --postcard-height-portrait: 600px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--dark-text);
+}
+
+/* ===========================
+   App Container
+   =========================== */
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+/* ===========================
+   Header
+   =========================== */
+
+.app-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.app-header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    opacity: 0.95;
+}
+
+/* ===========================
+   Main Controls
+   =========================== */
+
+.main-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 25px;
+    background: var(--light-bg);
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.control-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.control-group input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.radio-label {
+    user-select: none;
+}
+
+/* ===========================
+   Buttons
+   =========================== */
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #357ABD;
+}
+
+.btn-secondary {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5A6268;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9em;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===========================
+   Editor Container
+   =========================== */
+
+.editor-container {
+    padding: 40px;
+    min-height: 600px;
+}
+
+.side-editor {
+    display: none;
+}
+
+.side-editor.active {
+    display: block;
+}
+
+.side-editor h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--dark-text);
+    font-size: 1.8em;
+}
+
+/* ===========================
+   Postcard Container
+   =========================== */
+
+.postcard-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.postcard {
+    background: white;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.postcard.landscape {
+    width: var(--postcard-width-landscape);
+    height: var(--postcard-height-landscape);
+}
+
+.postcard.portrait {
+    width: var(--postcard-width-portrait);
+    height: var(--postcard-height-portrait);
+}
+
+/* ===========================
+   Front Side - Photo Container
+   =========================== */
+
+.photo-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+.upload-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #999;
+    transition: all 0.3s ease;
+}
+
+.upload-placeholder:hover {
+    background: #e8e8e8;
+    color: #666;
+}
+
+.upload-placeholder svg {
+    margin-bottom: 15px;
+}
+
+.upload-placeholder p {
+    font-size: 1em;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.uploaded-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: all 0.3s ease;
+}
+
+.remove-photo-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(220, 53, 69, 0.9);
+    color: white;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.remove-photo-btn:hover {
+    background: var(--danger-color);
+    transform: scale(1.1);
+}
+
+/* ===========================
+   Front Side - Text Overlay
+   =========================== */
+
+.text-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.text-overlay.position-top {
+    top: 0;
+}
+
+.text-overlay.position-center {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.text-overlay.position-bottom {
+    bottom: 0;
+}
+
+.editable-text {
+    outline: none;
+    min-height: 30px;
+    pointer-events: all;
+    word-wrap: break-word;
+}
+
+.editable-text:empty:before {
+    content: attr(data-placeholder);
+    color: rgba(255, 255, 255, 0.6);
+    font-style: italic;
+}
+
+.text-overlay .editable-text {
+    text-align: center;
+    color: white;
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+    line-height: 1.4;
+}
+
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.text-bg-solid {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px !important;
+    border-radius: 4px;
+}
+
+/* ===========================
+   Back Side Layout
+   =========================== */
+
+.back-side {
+    display: flex;
+    background: white;
+}
+
+.back-side.landscape {
+    flex-direction: row;
+}
+
+.back-side.portrait {
+    flex-direction: column;
+}
+
+.message-area {
+    flex: 1;
+    padding: 20px;
+    background: white;
+}
+
+.divider-line {
+    background: #333;
+}
+
+.back-side.landscape .divider-line {
+    width: 2px;
+    height: 100%;
+}
+
+.back-side.portrait .divider-line {
+    width: 100%;
+    height: 2px;
+}
+
+.address-area {
+    flex: 1;
+    padding: 20px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.message-text {
+    width: 100%;
+    height: 100%;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.message-text:empty:before {
+    color: #999;
+}
+
+.stamp-box {
+    align-self: flex-end;
+    margin-bottom: 20px;
+}
+
+.stamp-placeholder {
+    width: 80px;
+    height: 60px;
+    border: 2px dashed #999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #999;
+    font-weight: bold;
+}
+
+.address-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.address-input {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    background: transparent;
+}
+
+.address-input:focus {
+    border-bottom-color: var(--primary-color);
+}
+
+.address-input::placeholder {
+    color: #999;
+}
+
+/* ===========================
+   Controls Panel
+   =========================== */
+
+.controls-panel {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.control-section {
+    background: var(--light-bg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.control-section h3 {
+    margin-bottom: 15px;
+    color: var(--dark-text);
+    font-size: 1.2em;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 8px;
+}
+
+.control-section label {
+    display: block;
+    margin-bottom: 15px;
+}
+
+.control-section label span:first-child {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+
+.control-section input[type="range"],
+.control-section select,
+.control-section input[type="color"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.control-section input[type="range"] {
+    padding: 0;
+}
+
+.control-section input[type="color"] {
+    height: 40px;
+    cursor: pointer;
+}
+
+.control-row {
+    margin-top: 15px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* ===========================
+   Footer
+   =========================== */
+
+.app-footer {
+    background: var(--light-bg);
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    color: #666;
+}
+
+/* ===========================
+   Print Styles
+   =========================== */
+
+.print-only {
+    display: none;
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+
+    .app-container {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .app-header,
+    .main-controls,
+    .controls-panel,
+    .side-editor h2,
+    .app-footer,
+    .remove-photo-btn {
+        display: none !important;
+    }
+
+    .editor-container {
+        padding: 0;
+    }
+
+    .postcard-wrapper {
+        margin: 0;
+        display: block;
+        page-break-after: always;
+    }
+
+    .postcard {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        page-break-inside: avoid;
+    }
+
+    /* For accurate 4x6 inch printing at 300 DPI */
+    .postcard.landscape {
+        width: 6in;
+        height: 4in;
+    }
+
+    .postcard.portrait {
+        width: 4in;
+        height: 6in;
+    }
+
+    /* Show both front and back on separate pages */
+    .side-editor {
+        display: block !important;
+        page-break-after: always;
+    }
+
+    .side-editor:last-child {
+        page-break-after: auto;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    /* Ensure text is crisp */
+    .editable-text,
+    .address-input,
+    .message-text {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* ===========================
+   Responsive Design
+   =========================== */
+
+@media (max-width: 768px) {
+    .app-header h1 {
+        font-size: 1.8em;
+    }
+
+    .main-controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .control-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .control-group button {
+        width: 100%;
+    }
+
+    .editor-container {
+        padding: 20px;
+    }
+
+    .postcard.landscape {
+        width: calc(var(--postcard-width-landscape) * 0.6);
+        height: calc(var(--postcard-height-landscape) * 0.6);
+    }
+
+    .postcard.portrait {
+        width: calc(var(--postcard-width-portrait) * 0.8);
+        height: calc(var(--postcard-height-portrait) * 0.8);
+    }
+
+    .controls-panel {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .app-header {
+        padding: 20px;
+    }
+
+    .app-header h1 {
+        font-size: 1.5em;
+    }
+
+    .subtitle {
+        font-size: 0.9em;
+    }
+
+    .postcard.landscape {
+        width: calc(var(--postcard-width-landscape) * 0.5);
+        height: calc(var(--postcard-height-landscape) * 0.5);
+    }
+
+    .postcard.portrait {
+        width: calc(var(--postcard-width-portrait) * 0.6);
+        height: calc(var(--postcard-height-portrait) * 0.6);
+    }
+
+    .text-overlay .editable-text {
+        font-size: 16px;
+    }
+
+    .stamp-placeholder {
+        width: 60px;
+        height: 45px;
+        font-size: 9px;
+    }
+}
+
+/* ===========================
+   Utility Classes
+   =========================== */
+
+.hidden {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+
+/* Smooth transitions for dynamic elements */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

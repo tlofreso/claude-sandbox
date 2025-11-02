@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postcard Creator - Design Custom 4x6 Postcards</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>📮 Postcard Creator</h1>
+            <p class="subtitle">Design beautiful custom 4x6 postcards</p>
+        </header>
+
+        <!-- Main Controls -->
+        <div class="main-controls">
+            <div class="control-group">
+                <label>
+                    <input type="radio" name="orientation" value="landscape" checked>
+                    <span class="radio-label">Landscape (6" × 4")</span>
+                </label>
+                <label>
+                    <input type="radio" name="orientation" value="portrait">
+                    <span class="radio-label">Portrait (4" × 6")</span>
+                </label>
+            </div>
+
+            <div class="control-group">
+                <button id="toggleView" class="btn btn-secondary">
+                    <span id="toggleViewText">View Back Side</span>
+                </button>
+            </div>
+
+            <div class="control-group">
+                <button id="downloadPdf" class="btn btn-primary">Download as PDF</button>
+                <button id="printPostcard" class="btn btn-secondary">Print Postcard</button>
+            </div>
+        </div>
+
+        <!-- Editor Container -->
+        <div class="editor-container">
+            <!-- Front Side Editor -->
+            <div id="frontEditor" class="side-editor active">
+                <h2>Front Side</h2>
+
+                <div class="postcard-wrapper">
+                    <div id="frontPostcard" class="postcard landscape front-side">
+                        <div class="photo-container" id="photoContainer">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                <p>Click to upload photo or drag & drop</p>
+                                <input type="file" id="photoUpload" accept="image/*" style="display: none;">
+                            </div>
+                            <img id="uploadedPhoto" class="uploaded-photo" style="display: none;">
+                            <button id="removePhoto" class="remove-photo-btn" style="display: none;">×</button>
+                        </div>
+
+                        <div class="text-overlay" id="textOverlay" style="display: none;">
+                            <div contenteditable="true" id="frontText" class="editable-text" data-placeholder="Add your text here..."></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Front Side Controls -->
+                <div class="controls-panel">
+                    <div class="control-section">
+                        <h3>Photo</h3>
+                        <button id="changePhoto" class="btn btn-small" disabled>Change Photo</button>
+                        <button id="removePhotoBtn" class="btn btn-small" disabled>Remove Photo</button>
+
+                        <div class="control-row" id="photoControls" style="display: none;">
+                            <label>
+                                <span>Size</span>
+                                <input type="range" id="photoScale" min="50" max="200" value="100">
+                                <span id="photoScaleValue">100%</span>
+                            </label>
+                        </div>
+
+                        <div class="control-row" id="photoPositionControls" style="display: none;">
+                            <label>
+                                <span>Position X</span>
+                                <input type="range" id="photoX" min="-50" max="50" value="0">
+                            </label>
+                            <label>
+                                <span>Position Y</span>
+                                <input type="range" id="photoY" min="-50" max="50" value="0">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="control-section">
+                        <h3>Text Overlay</h3>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="toggleTextOverlay">
+                            <span>Add Text Overlay</span>
+                        </label>
+
+                        <div id="textOverlayControls" style="display: none;">
+                            <label>
+                                <span>Font Size</span>
+                                <select id="fontSize">
+                                    <option value="16">Small</option>
+                                    <option value="24" selected>Medium</option>
+                                    <option value="32">Large</option>
+                                    <option value="48">Extra Large</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                <span>Font Family</span>
+                                <select id="fontFamily">
+                                    <option value="Arial, sans-serif">Arial</option>
+                                    <option value="'Georgia', serif">Georgia</option>
+                                    <option value="'Courier New', monospace">Courier</option>
+                                    <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+                                    <option value="'Times New Roman', serif">Times New Roman</option>
+                                    <option value="'Comic Sans MS', cursive">Comic Sans</option>
+                                    <option value="'Impact', sans-serif">Impact</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                <span>Text Color</span>
+                                <input type="color" id="textColor" value="#ffffff">
+                            </label>
+
+                            <label>
+                                <span>Background</span>
+                                <select id="textBgStyle">
+                                    <option value="none">None</option>
+                                    <option value="solid">Solid</option>
+                                    <option value="shadow">Text Shadow</option>
+                                </select>
+                            </label>
+
+                            <label id="bgColorControl" style="display: none;">
+                                <span>Background Color</span>
+                                <input type="color" id="textBgColor" value="#000000">
+                            </label>
+
+                            <label>
+                                <span>Position</span>
+                                <select id="textPosition">
+                                    <option value="top">Top</option>
+                                    <option value="center">Center</option>
+                                    <option value="bottom" selected>Bottom</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Side Editor -->
+            <div id="backEditor" class="side-editor">
+                <h2>Back Side</h2>
+
+                <div class="postcard-wrapper">
+                    <div id="backPostcard" class="postcard landscape back-side">
+                        <!-- Left side - Message area -->
+                        <div class="message-area">
+                            <div contenteditable="true" id="messageText" class="editable-text message-text" data-placeholder="Write your message here..."></div>
+                        </div>
+
+                        <!-- Vertical divider line -->
+                        <div class="divider-line"></div>
+
+                        <!-- Right side - Address area -->
+                        <div class="address-area">
+                            <div class="stamp-box">
+                                <div class="stamp-placeholder">STAMP</div>
+                            </div>
+
+                            <div class="address-lines">
+                                <input type="text" class="address-input" placeholder="Recipient Name" id="recipientName">
+                                <input type="text" class="address-input" placeholder="Street Address" id="streetAddress">
+                                <input type="text" class="address-input" placeholder="City, State ZIP" id="cityStateZip">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Back Side Controls -->
+                <div class="controls-panel">
+                    <div class="control-section">
+                        <h3>Message Formatting</h3>
+                        <label>
+                            <span>Font Size</span>
+                            <select id="messageFontSize">
+                                <option value="12">Small</option>
+                                <option value="14" selected>Medium</option>
+                                <option value="16">Large</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            <span>Font Family</span>
+                            <select id="messageFontFamily">
+                                <option value="Arial, sans-serif">Arial</option>
+                                <option value="'Georgia', serif">Georgia</option>
+                                <option value="'Courier New', monospace">Courier</option>
+                                <option value="'Trebuchet MS', sans-serif" selected>Trebuchet</option>
+                                <option value="'Times New Roman', serif">Times New Roman</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="control-section">
+                        <h3>Address Formatting</h3>
+                        <label>
+                            <span>Font Size</span>
+                            <select id="addressFontSize">
+                                <option value="12">Small</option>
+                                <option value="14" selected>Medium</option>
+                                <option value="16">Large</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Standard 4×6 postcard size • USPS compliant dimensions • High-quality print output</p>
+        </footer>
+    </div>
+
+    <!-- Print-only elements -->
+    <div id="printContainer" class="print-only"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
